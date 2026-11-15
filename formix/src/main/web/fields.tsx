@@ -19,10 +19,7 @@ export function useField<T>(fieldRef: FieldRef<T>): Field<T> {
 
                 return previousState.value === nextValue
                     ? previousState
-                    : previousState.updated({
-                          value: nextValue,
-                          touched: true
-                      });
+                    : previousState.updated({ value: nextValue });
             });
         },
         [fieldRef, setFieldState]
@@ -34,12 +31,12 @@ export function useField<T>(fieldRef: FieldRef<T>): Field<T> {
     );
 
     const onFocus = React.useCallback(
-        () => setFieldState(fieldRef, (state) => state.updated({ active: true, touched: true })),
+        () => setFieldState(fieldRef, (state) => state.updated({ active: true })),
         [fieldRef, setFieldState]
     );
 
     const onBlur = React.useCallback(
-        () => setFieldState(fieldRef, (state) => state.updated({ active: false })),
+        () => setFieldState(fieldRef, (state) => state.updated({ active: false, touched: true })),
         [fieldRef, setFieldState]
     );
 

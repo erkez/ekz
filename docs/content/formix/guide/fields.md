@@ -27,16 +27,23 @@ defineField(entity?.email ?? '');
 ## Binding with useField
 
 ```tsx
-const { value, setValue, error, touched, setTouched } = useField(field);
+const { value, setValue, error, touched, onFocus, onBlur } = useField(field);
 
 <input
     value={value}
     onChange={(e) => setValue(e.target.value)}
-    onBlur={() => setTouched(true)}
+    onFocus={onFocus}
+    onBlur={onBlur}
 />;
+{touched && error != null ? <p role="alert">{error}</p> : null}
 ```
 
-`error` is populated when a validator returns a message and the field is `touched`.
+`error` holds the validator's message whether or not the field is `touched`; formix does not gate it.
+Gate the display yourself, as above.
+
+`touched` becomes `true` when the field is blurred (`onBlur`) or when `submit` runs while the field has
+an error. Focusing a field and calling `setValue` leave it unchanged, so an autofocused field opens
+without an error. A field nothing focuses, such as an array field, is touched only by `submit`.
 
 ## Array fields
 

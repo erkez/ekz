@@ -33,7 +33,7 @@ export interface FieldState<T> extends FieldValue<T>, FieldMetadata {
     readonly active: boolean;
 
     /**
-     * `true` when field has been focused once
+     * `true` once the field has been blurred, or the form was submitted while it had an error
      */
     readonly touched: boolean;
 
@@ -110,6 +110,11 @@ export interface FormApi extends FormValidationApi {
     getStates<F extends GenericFieldRef>(fields: F): FormStates<F>;
     getValues<F extends GenericFieldRef>(fields: F): FormValues<F>;
     reset(): void;
+    /**
+     * Marks every field in `invalidFields` touched when the form has errors; otherwise calls
+     * `onValid` unless a validation is still pending.
+     */
+    submit(onValid: () => void): void;
     modified: boolean;
 }
 

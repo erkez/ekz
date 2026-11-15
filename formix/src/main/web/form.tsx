@@ -70,6 +70,26 @@ function useFormApi(): FormApi {
     }, [fieldStates]);
 
     const formValidation = useFormValidation(getFieldState);
+    const { hasErrors, pending, invalidFields } = formValidation;
+
+    const submit = React.useCallback<FormApi['submit']>(
+        (onValid) => {
+            if (hasErrors) {
+                setFieldStates((xs) =>
+                    invalidFields.reduce(
+                        (states, fieldRef) =>
+                            states.update(fieldRef, fieldRef.initialState, (state) =>
+                                state.updated({ touched: true })
+                            ),
+                        xs
+                    )
+                );
+            } else if (!pending) {
+                onValid();
+            }
+        },
+        [hasErrors, pending, invalidFields]
+    );
 
     return React.useMemo(
         () => ({
@@ -79,6 +99,7 @@ function useFormApi(): FormApi {
             getStates,
             getValues,
             reset,
+            submit,
             modified,
             ...formValidation
         }),
@@ -89,6 +110,7 @@ function useFormApi(): FormApi {
             getStates,
             getValues,
             reset,
+            submit,
             modified,
             formValidation
         ]
@@ -109,6 +131,7 @@ const FormContext = React.createContext<FormApi>({
     registerValidation: noop,
     isFieldValid: noop,
     reset: noop,
+    submit: noop,
     invalidFields: List(),
     hasErrors: false,
     pending: false,

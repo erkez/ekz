@@ -20,7 +20,7 @@ useFieldValidation(
 
 - Return `null` when valid
 - Return a `string` or `ReactNode` for the error message
-- Errors display when the field is `touched`
+- Display the error once the field is `touched` — `error` itself is not gated
 
 ## Stable error references
 
@@ -101,22 +101,18 @@ With validators registered, `useForm().valid` reflects the full form. Pair with 
 <button disabled={!modified || !valid}>Save</button>
 ```
 
-Do not duplicate validation only in the save handler — the button would stay enabled while invalid.
+A disabled button gives no reason, and errors on fields nobody touched stay hidden — including
+list-level errors on array fields, which nothing focuses. To show them, use `submit` instead (below).
+Either way, do not duplicate validation in the save handler.
 
 ## Revealing errors on submit
 
-To keep the button enabled and show errors when it is clicked instead, mark the failing fields touched.
-`valid` is also `false` while an async validator is pending, so check `hasErrors` to tell "has errors"
-apart from "still checking":
+To keep the button enabled and show errors when it is clicked instead, call `submit`. When the form
+has errors it marks every field in `invalidFields` touched, which reveals errors on fields the user
+never visited; otherwise it calls the handler, unless an async validator is still pending:
 
 ```tsx
-const { hasErrors, pending, invalidFields, setFieldState } = useForm();
+const { submit } = useForm();
 
-function onSubmit() {
-    if (hasErrors) {
-        invalidFields.forEach((ref) => setFieldState(ref, (state) => state.updated({ touched: true })));
-    } else if (!pending) {
-        save();
-    }
-}
+<button onClick={() => submit(save)}>Save</button>;
 ```

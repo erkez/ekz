@@ -90,7 +90,7 @@ import { useField, useFieldValidation, type FieldRef } from '@ekz/formix';
 const REQUIRED = 'Name is required.';
 
 export function NameInput({ field }: { field: FieldRef<string> }) {
-    const { value, setValue, error, touched } = useField(field);
+    const { value, setValue, error, touched, onFocus, onBlur } = useField(field);
 
     useFieldValidation(
         field,
@@ -103,6 +103,8 @@ export function NameInput({ field }: { field: FieldRef<string> }) {
             <input
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
+                onFocus={onFocus}
+                onBlur={onBlur}
             />
             {touched && error != null ? <span role="alert">{error}</span> : null}
         </label>

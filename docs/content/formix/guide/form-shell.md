@@ -38,6 +38,7 @@ const { getValues, modified, valid, reset } = useForm();
 | `hasErrors` | Some registered validator has an error, regardless of `pending` |
 | `invalidFields` | `List` of the refs that have an error |
 | `reset()` | Reset touched/modified state (after successful save) |
+| `submit(onValid)` | With errors, mark every field in `invalidFields` touched; otherwise call `onValid` unless pending |
 
 ## Gating submit
 
@@ -50,6 +51,9 @@ Disable primary actions when the form is invalid or unchanged:
 ```
 
 For create-only flows you may omit `modified`; for edit flows require both so users cannot submit a pristine form.
+
+A disabled button never reaches `submit`, so errors on fields the user never visited stay hidden. To
+reveal them on click instead, see [Revealing errors on submit](./validation#revealing-errors-on-submit).
 
 ## Serializing for APIs
 
