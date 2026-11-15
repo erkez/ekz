@@ -3,6 +3,7 @@ import React from 'react';
 
 import { Classes } from '../../common';
 import { ColumnFilter } from './columnFilter';
+import type { ColumnDefBase } from './columnHelpers';
 import { flexRender, type HeaderGroup, type Table } from './reactTableBase';
 
 const LEAF_MIN_TOTAL_WIDTH_PX = 41; // expected total leaf width incl. padding + border
@@ -66,7 +67,15 @@ export const HeaderGroupWrapper: React.FC<HeaderGroupProps> = function HeaderGro
                         onClick={header.column.getToggleSortingHandler()}>
                         <div
                             className={Classes.REACT_TABLE_HEAD_CELL_CONTENT}
-                            style={{ display: 'flex', gap: 4 }}>
+                            style={{
+                                display: 'flex',
+                                gap: 4,
+                                justifyContent:
+                                    (header.column.columnDef as ColumnDefBase<unknown, unknown>)
+                                        .align === 'right'
+                                        ? 'flex-end'
+                                        : undefined
+                            }}>
                             <span
                                 className={Classes.REACT_TABLE_HEAD_CELL_CONTENT_LABEL}
                                 data-ellipsize="false">

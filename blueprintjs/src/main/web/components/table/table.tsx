@@ -651,6 +651,11 @@ const TableBody = React.forwardRef(function TableBody<T>(
                                                 : undefined
                                         }
                                         style={{
+                                            justifyContent:
+                                                definition.align === 'right'
+                                                    ? 'flex-end'
+                                                    : undefined,
+                                            textAlign: definition.align,
                                             width: `calc(var(--col-${cell.column.id}-size) * 1px)`
                                         }}>
                                         {flexRender(cell.column.columnDef.cell, cell.getContext())}

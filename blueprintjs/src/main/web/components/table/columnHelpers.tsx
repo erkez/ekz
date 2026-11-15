@@ -353,6 +353,20 @@ export interface ColumnDefBase<TData, TValue> extends ColumnDefExtensions<TData,
      * @default false
      */
     skipRowClick?: boolean;
+
+    /**
+     * Aligns the header and the cells; `right` for figures.
+     *
+     * @default 'left'
+     */
+    align?: 'left' | 'right';
+
+    /**
+     * The narrowest a `size: -1` column may get when it shares the table's width.
+     *
+     * @default 150
+     */
+    autoMinSize?: number;
 }
 
 export interface DisplayColumnDef<TData, TValue = unknown>

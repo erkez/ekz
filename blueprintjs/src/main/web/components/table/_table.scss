@@ -63,11 +63,20 @@
     position: absolute;
     width: 100%;
     z-index: 1;
+
+    .#{$ns}-dark & {
+      background-color: transparentize($dark-gray3, 0.5);
+    }
   }
 
   .#{$ns}-react-table-head,
   .#{$ns}-react-table-body {
     width: fit-content;
+  }
+
+  // A row hidden for its sub-component leaves nothing else to give the body the table's width.
+  .#{$ns}-react-table-body {
+    min-width: 100%;
   }
 
   .#{$ns}-react-table-head-cell {
@@ -234,7 +243,11 @@
 
       .#{$ns}-dark & {
         &:nth-child(even) {
-          color: $pt-text-color;
+          background: rgba($white, 0.04);
+        }
+
+        &:hover[data-clickable="true"] {
+          background-color: $dark-gray5;
         }
       }
 
@@ -254,6 +267,11 @@
       box-sizing: content-box;
       padding: $pt-grid-size;
       position: relative;
+
+      // Blueprint's elements inherit box-sizing, so a content-box cell would grow a 30px button to 38px.
+      > * {
+        box-sizing: border-box;
+      }
 
       &:not(:last-child) {
         border-right: 1px solid $light-gray3;
@@ -276,6 +294,23 @@
     .#{$ns}-dark & {
       .#{$ns}-react-table-row:nth-child(odd) .#{$ns}-react-table-row-expander svg {
         fill: map-get($pt-dark-intent-text-colors, "primary");
+      }
+
+      .#{$ns}-react-table-content[data-top-toolbar="true"],
+      .#{$ns}-react-table-body .#{$ns}-react-table-row,
+      .#{$ns}-react-table-row-sub-component {
+        border-color: $dark-gray5;
+      }
+
+      .#{$ns}-react-table-head .#{$ns}-react-table-row {
+        border-color: $gray1;
+      }
+
+      .#{$ns}-react-table-head-cell,
+      .#{$ns}-react-table-cell {
+        &:not(:last-child) {
+          border-right-color: $dark-gray5;
+        }
       }
     }
   }
@@ -329,6 +364,11 @@
       box-sizing: content-box;
       padding: $pt-grid-size;
       position: relative;
+
+      // Blueprint's elements inherit box-sizing, so a content-box cell would grow a 30px button to 38px.
+      > * {
+        box-sizing: border-box;
+      }
     }
 
     .#{$ns}-react-table-body .#{$ns}-react-table-row {
