@@ -1,5 +1,15 @@
 # @ekz/formix
 
+## 3.0.0
+
+### Major Changes
+
+- d612e56: Set `touched` on blur, and add `submit` to the form API.
+
+  - `touched` now becomes `true` when a field is blurred. Focusing a field and calling `setValue` no longer set it, so an autofocused field opens without an error, and typing does not reveal one before the user leaves the field.
+  - `submit(onValid)` marks every field in `invalidFields` touched when the form has errors, and otherwise calls `onValid` unless an async validation is pending. Array fields, which nothing focuses, used to be touched by `push`/`remove`; they are now touched only by `submit`.
+  - Documented that `error` is not gated by `touched`; consumers gate its display.
+
 ## 2.2.0
 
 ### Minor Changes
