@@ -94,6 +94,12 @@ export interface UseTableOptions<T = unknown> extends Omit<
     loadingIndicator?: React.ReactNode;
 
     /**
+     * When set, rendered in place of the rows and the empty table non-ideal state, e.g. to show
+     * that loading the data failed.
+     */
+    errorState?: React.ReactNode;
+
+    /**
      * When defined, the callback can return an optional class name that will be added to the specific row.
      * Depending on the CSS properties in the class, it might be needed to use `!important` to take higher
      * precedence.
@@ -157,6 +163,7 @@ export interface TableMetadata {
     getRowClassName: UseTableOptions['getRowClassName'];
     isLoading: UseTableOptions['isLoading'];
     loadingIndicator: UseTableOptions['loadingIndicator'];
+    errorState: UseTableOptions['errorState'];
     onRowClick: UseTableOptions['onRowClick'];
 }
 
@@ -181,6 +188,7 @@ export function useTable<T>(options: UseTableOptions<T>): TableAPI<T> {
             getRowClassName: options.getRowClassName,
             isLoading: options.isLoading,
             loadingIndicator: options.loadingIndicator,
+            errorState: options.errorState,
             onRowClick: options.onRowClick
         }
     });

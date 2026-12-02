@@ -468,7 +468,11 @@ const Table: TypedTable = Object.assign(
                                 ))}
                             </div>
                         )}
-                        {table.getRowCount() === 0 ? (
+                        {metadata.errorState != null ? (
+                            <div ref={nonIdealStateRef} className={Classes.REACT_TABLE_EMPTY}>
+                                {metadata.errorState}
+                            </div>
+                        ) : table.getRowCount() === 0 ? (
                             <div
                                 ref={nonIdealStateRef}
                                 className={Classes.REACT_TABLE_EMPTY}
